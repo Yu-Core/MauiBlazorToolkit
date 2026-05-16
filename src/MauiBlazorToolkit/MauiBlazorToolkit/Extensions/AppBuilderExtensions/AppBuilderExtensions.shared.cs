@@ -16,9 +16,10 @@ namespace MauiBlazorToolkit.Extensions
     /// </summary>
     public static class AppBuilderExtensions
     {
-        public static MauiAppBuilder UseMauiBlazorToolkit(this MauiAppBuilder builder, Action<Options>? options = default)
+        public static MauiAppBuilder UseMauiBlazorToolkit(this MauiAppBuilder builder, Action<Options>? actionOptions = default)
         {
-            options?.Invoke(new Options());
+            var options = new Options();
+            actionOptions?.Invoke(options);
 
             builder.ConfigureLifecycleEvents(events =>
             {
@@ -27,7 +28,7 @@ namespace MauiBlazorToolkit.Extensions
                 {
                     windows.OnWindowCreated((window) =>
                     {
-                        if (Options.InternalTitleBar)
+                        if (options.TitleBar)
                         {
                             TitleBar.Initialize();
                         }
@@ -38,7 +39,7 @@ namespace MauiBlazorToolkit.Extensions
                 {
                     ios.FinishedLaunching((window, args) =>
                     {
-                        if (Options.InternalTitleBar)
+                        if (options.TitleBar)
                         {
                             TitleBar.Initialize();
                         }

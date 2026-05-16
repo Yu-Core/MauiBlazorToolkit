@@ -2,12 +2,6 @@
 {
     public class Options
     {
-        internal static bool InternalTitleBar { get; private set; }
-
-        public bool TitleBar
-        {
-            get => InternalTitleBar;
-            set => InternalTitleBar = value;
-        }
+        public bool TitleBar { get; set; }
     }
 }
