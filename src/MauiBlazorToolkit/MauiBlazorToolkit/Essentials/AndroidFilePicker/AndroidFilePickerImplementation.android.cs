@@ -9,10 +9,10 @@ namespace MauiBlazorToolkit.Essentials
         public async Task<FileResult?> PickAsync(PickOptions? options = null)
             => (await PlatformPickAsync(options))?.FirstOrDefault();
 
-        public Task<IEnumerable<FileResult>> PickMultipleAsync(PickOptions? options = null)
+        public Task<IEnumerable<FileResult>?> PickMultipleAsync(PickOptions? options = null)
             => PlatformPickAsync(options ?? PickOptions.Default, true);
 
-        async Task<IEnumerable<FileResult>> PlatformPickAsync(PickOptions? options, bool allowMultiple = false)
+        async Task<IEnumerable<FileResult>?> PlatformPickAsync(PickOptions? options, bool allowMultiple = false)
         {
             // Essentials supports >= API 19 where this action is available
             var action = Intent.ActionOpenDocument;

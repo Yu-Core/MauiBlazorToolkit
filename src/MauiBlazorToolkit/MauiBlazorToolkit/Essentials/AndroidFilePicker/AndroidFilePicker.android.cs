@@ -9,7 +9,7 @@
         public static Task<FileResult?> PickAsync(PickOptions? options = null)
             => Default.PickAsync(options);
 
-        public static Task<IEnumerable<FileResult>> PickMultipleAsync(PickOptions? options = null)
+        public static Task<IEnumerable<FileResult>?> PickMultipleAsync(PickOptions? options = null)
             => Default.PickMultipleAsync(options);
     }
 }
