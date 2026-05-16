@@ -10,6 +10,7 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<EnableDefaultCssItems>false</EnableDefaultCssItems>
 		<WindowsPackageType>None</WindowsPackageType>
+		<MauiVersion>10.0.60</MauiVersion>
 		
 		<!-- Display name -->
 		<ApplicationTitle>MauiBlazorToolkit.Sample</ApplicationTitle>
