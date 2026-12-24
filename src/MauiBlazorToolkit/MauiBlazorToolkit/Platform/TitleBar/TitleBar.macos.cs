@@ -1,23 +1,25 @@
-﻿using System.Runtime.Versioning;
+using System.Runtime.Versioning;
 
 namespace MauiBlazorToolkit.Platform;
 
-[SupportedOSPlatform("MacCatalyst11.0"), UnsupportedOSPlatform("MacOS")]
+[SupportedOSPlatform("MacCatalyst12.2"), UnsupportedOSPlatform("MacOS")]
 static partial class TitleBar
 {
+    public static bool IsInitialized { get; private set; }
+
     static UIKit.UIWindow? NativeWindow =>
         (UIKit.UIWindow?)Application.Current?.Windows.FirstOrDefault()?.Handler?.PlatformView;
 
     static ResourceDictionary? Resources => Application.Current?.Resources;
 
-	static void PlatformSetColor(Color color)
-	{
-		if (Resources is null) return;
-		Resources["PageBackgroundColor"] = color;
+    static void PlatformSetColor(Color color)
+    {
+        if (Resources is null) return;
+        Resources["PageBackgroundColor"] = color;
     }
 
-	static void PlatformSetStyle(TitleBarStyle style)
-	{
+    static void PlatformSetStyle(TitleBarStyle style)
+    {
         if (Resources is null) return;
         var color = style switch
         {
@@ -31,9 +33,11 @@ static partial class TitleBar
 
     public static void Initialize()
     {
+        if (IsInitialized) return;
         if (NativeWindow is null) return;
         var titleBar = NativeWindow.WindowScene?.Titlebar;
         if (titleBar is null) return;
         titleBar.TitleVisibility = UIKit.UITitlebarTitleVisibility.Hidden;
+        IsInitialized = true;
     }
 }

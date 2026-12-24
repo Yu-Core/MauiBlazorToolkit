@@ -1,4 +1,4 @@
-﻿using MauiBlazorToolkit.Essentials;
+using MauiBlazorToolkit.Essentials;
 using Microsoft.Maui.LifecycleEvents;
 #if WINDOWS || MACCATALYST
 using TitleBar = MauiBlazorToolkit.Platform.TitleBar;
@@ -44,6 +44,14 @@ namespace MauiBlazorToolkit.Extensions
                             TitleBar.Initialize();
                         }
                         return true;
+                    });
+
+                    ios.SceneOnActivated((application) =>
+                    {
+                        if (options.TitleBar)
+                        {
+                            TitleBar.Initialize();
+                        }
                     });
                 });
 #elif ANDROID
